@@ -1,0 +1,59 @@
+{
+  "name": "image-optimizer",
+  "version": "1.0.0",
+  "author": "HydeUI Team",
+  "entry_point": "main.lua",
+  "required_api": "1",
+  "enabled": true,
+  "permissions": [
+    "log",
+    {
+      "type": "fs_read",
+      "scope": {
+        "paths": [
+          "assets/images/**",
+          "_site/assets/**",
+          "*.jpg",
+          "*.png",
+          "*.webp"
+        ]
+      }
+    },
+    {
+      "type": "fs_write",
+      "scope": {
+        "paths": [
+          "assets/images/**",
+          "_site/assets/**"
+        ]
+      }
+    },
+    "ui",
+    {
+      "type": "exec",
+      "scope": {
+        "commands": [
+          "imagemagick",
+          "convert",
+          "optipng",
+          "jpegoptim",
+          "cwebp"
+        ]
+      }
+    }
+  ],
+  "capabilities": [
+    "optimization",
+    "images",
+    "performance"
+  ],
+  "resources": {
+    "memory_mb": 256,
+    "storage_mb": 100,
+    "timeout_ms": 120000,
+    "cpu_percent": 75
+  },
+  "id": "hyde.image-optimizer",
+  "description": "Compress and optimize images for better site performance and faster load times",
+  "homepage": "https://github.com/alextheberge/hyde-plugin-image-optimizer"
+}
